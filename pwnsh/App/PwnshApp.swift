@@ -35,10 +35,10 @@ enum AccessResolver {
             let level = mha ? max(forced.accessLevel, .allContainers) : forced.accessLevel
             resolved = ResolvedAccess(primary: forced, fallback: nil,
                                       effectiveLevel: level, mhaActive: mha)
-            home = forced.id == "jailbreak" ? "/var/mobile" : NSHomeDirectory()
+            home = level >= .rootFilesystem ? "/var/mobile" : NSHomeDirectory()
         } else if let auto = MethodRegistry.shared.resolve(for: version) {
             resolved = auto
-            home = auto.primary.id == "jailbreak" ? "/var/mobile" : NSHomeDirectory()
+            home = auto.effectiveLevel >= .rootFilesystem ? "/var/mobile" : NSHomeDirectory()
         } else {
             resolved = ResolvedAccess(primary: JailedMethod(), fallback: nil,
                                       effectiveLevel: .sandboxed, mhaActive: false)

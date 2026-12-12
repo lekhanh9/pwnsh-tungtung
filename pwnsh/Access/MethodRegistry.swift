@@ -19,6 +19,7 @@ final class MethodRegistry {
 
     init(methods: [AccessMethod]? = nil) {
         self.methods = methods ?? [
+            ClearSwordMethod(),
             JailbreakMethod(),
             WorseQueryMethod(),
             AppIntentsMethod(),

@@ -8,6 +8,7 @@ enum AccessLevel: Int, Comparable, CustomStringConvertible {
     case systemDirs
     case allContainers
     case rootFilesystem
+    case kernelRW
 
     static func < (lhs: AccessLevel, rhs: AccessLevel) -> Bool {
         lhs.rawValue < rhs.rawValue
@@ -22,6 +23,7 @@ enum AccessLevel: Int, Comparable, CustomStringConvertible {
         case .systemDirs:    return "system dirs"
         case .allContainers: return "all containers"
         case .rootFilesystem: return "root (jailbroken)"
+        case .kernelRW:      return "kernel r/w (unsandboxed)"
         }
     }
 
@@ -34,6 +36,7 @@ enum AccessLevel: Int, Comparable, CustomStringConvertible {
         case .systemDirs:    return "system"
         case .allContainers: return "all"
         case .rootFilesystem: return "root"
+        case .kernelRW:      return "kernel"
         }
     }
 }

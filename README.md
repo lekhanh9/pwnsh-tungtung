@@ -52,6 +52,9 @@ open pwnsh.xcodeproj
 
 Build for a real device (simulator doesnt have the sandbox behavior these exploits need) and sideload with altstore or sidestore)
 
+No Mac? Use the included GitHub Actions workflow to build a signed-ipa on a
+GitHub macOS runner: see [docs/BUILD-WITHOUT-MAC.md](docs/BUILD-WITHOUT-MAC.md).
+
 ### download
 
 [download here](https://github.com/alolaxd/pwnsh/releases/tag/v1.0.0)

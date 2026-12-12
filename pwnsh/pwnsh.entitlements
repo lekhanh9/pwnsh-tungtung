@@ -6,5 +6,14 @@
 	<array>
 		<string>group.com.pwnsh.terminal</string>
 	</array>
+	<!-- Required by the ClearSword method: IOSurfaceCreate() with a
+	     PurpleGfxMem region and IOSurfacePrefetchPages() go through
+	     IOSurfaceRootUserClient, which is otherwise blocked by the App
+	     Sandbox. Harmless for the other access methods. -->
+	<key>com.apple.security.exception.iokit-user-client-class</key>
+	<array>
+		<string>IOSurfaceRoot</string>
+		<string>IOSurfaceRootUserClient</string>
+	</array>
 </dict>
 </plist>

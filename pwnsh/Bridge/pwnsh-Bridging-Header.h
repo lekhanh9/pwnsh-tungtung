@@ -4,5 +4,6 @@
 #include "worse_query.h"
 #include "pathleak.h"
 #include "bad_query.h"
+#include "cs_shim.h"
 
 #endif
